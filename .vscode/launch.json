@@ -1,0 +1,49 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "CompPlayer",
+            "request": "launch",
+            "mainClass": "hexAPawn.CompPlayer",
+            "projectName": "project_51cd82f6"
+        },
+        {
+            "type": "java",
+            "name": "GameTree",
+            "request": "launch",
+            "mainClass": "hexAPawn.GameTree",
+            "projectName": "project_51cd82f6"
+        },
+        {
+            "type": "java",
+            "name": "HexBoard",
+            "request": "launch",
+            "mainClass": "hexAPawn.HexBoard",
+            "projectName": "project_51cd82f6"
+        },
+        {
+            "type": "java",
+            "name": "HumanPlayer",
+            "request": "launch",
+            "mainClass": "hexAPawn.HumanPlayer",
+            "projectName": "project_51cd82f6"
+        },
+        {
+            "type": "java",
+            "name": "RandPlayer",
+            "request": "launch",
+            "mainClass": "hexAPawn.RandPlayer",
+            "projectName": "project_51cd82f6"
+        }
+    ]
+}
