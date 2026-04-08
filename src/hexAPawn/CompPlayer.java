@@ -1,37 +1,62 @@
 package hexAPawn;
+import java.util.Random;
+import java.util.Scanner;
 
-// TODO: Any useful imports to pick random choice
+// Any useful imports to pick random choice
+// @author Deniz Tanaci
 
 public class CompPlayer implements Player {
 
-	// TODO: Any instance variables
-
+	// Any instance variables
+	char color;
+	Random rand = new Random();
 
 	public CompPlayer(char color) {
 		this.color = color;
 	}
 
 	public Player play(GameTree node, Player opponent) {
-
-        return null; // TODO: Fix based on instructions below
         
-        // TODO: Print current board
+        // Print current board
+		System.out.println(node);
 
-        // TODO: if the state is a winning state for the opponent or there aren't any moves:
+        // if the state is a winning state for the opponent or there aren't any moves:
+		if (node.board.win(HexBoard.opponent(color)) || node.numChildren() == 0) {
 			// trim tree rooted in node
+			
 				// go to node corresponding to parent
+				GameTree parent=node.parent;
 				// if parent is not null
+				if (parent != null) {
 					// find grandparent 
+					GameTree grandparent=parent.parent;
 					// remove grandparent's child which corresponds to parent
+					if (grandparent != null) {
+						grandparent.children.remove(parent);
+						// print what you removed
+						System.out.println("Removed child corresponding to move " + parent.move + " from grandparent.");
+					} else {
+						System.out.println("Grandparent is null, nothing to remove.");
+					}
 					// print what you removed
-				// else
-					// print that the parent is null and that was nothing there for you to remove
-            // return the opponent
-        // else:    
-        //    Pick a random GameTree child
-        //    return opponent.play on the chosen random child with "this" player as the opponent
+				}
 
+				// else
+				else{
+					// print that the parent is null and that was nothing there for you to remove
+					System.out.println("Parent is null, nothing to remove.");
+				}
+            // return the opponent
+			return opponent;
 	}
+        // else:    
+		else{
+			// Pick a random GameTree child
+			int randomIndex = rand.nextInt(node.numChildren());
+			//    return opponent.play on the chosen random child with "this" player as the opponent
+			return opponent.play(node.getChild(randomIndex), this);
+	}
+}
 
 	public String toString() {
 		return color == HexBoard.BLACK ? "black" : "white";

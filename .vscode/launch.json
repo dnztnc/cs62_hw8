@@ -6,6 +6,34 @@
     "configurations": [
         {
             "type": "java",
+            "name": "CompPlayer",
+            "request": "launch",
+            "mainClass": "hexAPawn.CompPlayer",
+            "projectName": "cs62_hw8_65aef797"
+        },
+        {
+            "type": "java",
+            "name": "HumanPlayer",
+            "request": "launch",
+            "mainClass": "hexAPawn.HumanPlayer",
+            "projectName": "cs62_hw8_65aef797"
+        },
+        {
+            "type": "java",
+            "name": "GameTree",
+            "request": "launch",
+            "mainClass": "hexAPawn.GameTree",
+            "projectName": "cs62_hw8_65aef797"
+        },
+        {
+            "type": "java",
+            "name": "HexBoard",
+            "request": "launch",
+            "mainClass": "hexAPawn.HexBoard",
+            "projectName": "cs62_hw8_65aef797"
+        },
+        {
+            "type": "java",
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"

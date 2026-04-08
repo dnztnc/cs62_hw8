@@ -1,10 +1,15 @@
 package hexAPawn;
 
-// TODO: Any useful imports to read input from user
+import java.util.Scanner;
+
+// Any useful imports to read input from user
+// @author Deniz Tanaci
+
 
 public class HumanPlayer implements Player {
 
-	// TODO: Any instance variables
+	// Any instance variables
+	char color;
 
 
 	public HumanPlayer(char color) {
@@ -13,17 +18,40 @@ public class HumanPlayer implements Player {
 
 	public Player play(GameTree node, Player opponent) {
 
-        return null; // TODO: Fix based on instructions below
+        // Print current board
+		System.out.println(node);
 
-        // TODO: Print current board
 
-        // TODO: if the state is a winning state for the opponent or there aren't any moves:
-            //    return the opponent
-        // else:    
-        //    Print all available moves in the form of "1: Move from [1,1] to [2,1]." etc.
-        //    Ask the user for which move they have chosen
-        //    Find the GameTree child that corresponds to the chosen move (be careful if you have printed the moves starting at 1) 
-        //    return opponent.play on the chosen child with "this" player as the opponent
+        // if the state is a winning state for the opponent or there aren't any moves:
+		if (node.board.win(HexBoard.opponent(color)) || node.numChildren() == 0) {
+			return opponent;//    return the opponent
+		} else {    
+        	//    Print all available moves in the form of "1: Move from [1,1] to [2,1]." etc.
+			for (int i = 0; i < node.numChildren(); i++) {
+				System.out.println((i + 1) + ": " + node.getChild(i).move);
+			}
+       		 //    Ask the user for which move they have chosen
+			int chosenIndex = -1;
+			Scanner scanner = new Scanner(System.in);
+
+			while (chosenIndex < 1 || chosenIndex > node.numChildren()) {
+				System.out.print("Enter the number of your preferred move: ");
+
+				if (scanner.hasNextInt()) {
+					chosenIndex = scanner.nextInt();
+
+					if (chosenIndex < 1 || chosenIndex > node.numChildren()) {
+						System.out.println("Invalid input. Please enter a number between 1 and " + node.numChildren() + ".");
+					}
+				} else {
+					scanner.next();
+					System.out.println("Invalid input. Please enter a number between 1 and " + node.numChildren() + ".");
+				}
+			}			
+			//    Find the GameTree child that corresponds to the chosen move (be careful if you have printed the moves starting at 1) 
+			//    return opponent.play on the chosen child with "this" player as the opponent
+			return opponent.play(node.getChild(chosenIndex-1), this);
+		} 
 
 	}
 

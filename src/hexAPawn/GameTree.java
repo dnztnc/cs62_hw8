@@ -1,5 +1,5 @@
 package hexAPawn;
-
+import java.util.ArrayList;
 /**
  * A GameTree is a tree of HexBoard positions.
  * 
@@ -7,11 +7,15 @@ package hexAPawn;
  * result from possible moves from that position.  Knowing what
  * positions are possible can enable us to choose the best.
  * 
- * @author YOUR NAME HERE
+ * @author Deniz Tanaci
  */
 public class GameTree {
-	// TODO create instance variables corresponding to GameTree parent, a list of GameTree children, and useful instance variable to store data passed by the constructors.
-	
+	// create instance variables corresponding to GameTree parent, a list of GameTree children, and useful instance variable to store data passed by the constructors.
+	HexBoard board; 
+	char color;
+	GameTree parent;
+	HexMove move;
+	ArrayList<GameTree> children;
 	/**
 	 * primary constructor (for new GameTree)
 	 * 
@@ -34,42 +38,56 @@ public class GameTree {
 	 * @param parent GameTree for our parent
 	 */
 	public GameTree(HexBoard board, char color, HexMove m, GameTree parent) {
-		// TODO instantiate appropriate instance and local variables
-
-		// TODO If the opponent has not won
-			// TODO Iterate over the possible moves that can occur given the current board
-				// TODO Create a new board for each of the available moves
-				// TODO Add to the list of children GameTrees a new GameTree with the newly-created board, the opponent's color, the move that brought you here, and this GameTree as a parent 
+		// instantiate appropriate instance and local variables
+			this.board = board;
+			this.color = color;
+			this.parent = parent;
+			this.move = m;
+			children = new ArrayList<GameTree>();
+		// If the opponent has not won
+		if (!board.win(HexBoard.opponent(color))) {
+			// Iterate over the possible moves that can occur given the current board
+			for (HexMove move : board.moves(color)) {
+				// Create a new board for each of the available moves
+				HexBoard newBoard = new HexBoard(board, move);
+				// Add to the list of children GameTrees a new GameTree with the newly-created board, the opponent's color, the move that brought you here, and this GameTree as a parent 
+				children.add(new GameTree(newBoard, HexBoard.opponent(color), move, this));
+			}
+		}
 	}
 
 	/**
 	 * @return number of possible moves from this position
 	 */
 	public int numChildren() {
-		return 0;	// TODO return the number of children
+		return children.size();	// return the number of children
 	}
 	/**
 	 * @param i index number
 	 * @return GameTree for our i'th child
 	 */
 	public GameTree getChild(int i) {
-		return null;	// TODO implement getChild so that it returns the i-th child from the 0-index list
+		return children.get(i);	// implement getChild so that it returns the i-th child from the 0-index list
 	}
 	
 	/**
 	 * @return total number of positions in this (sub) GameTree
 	 */
 	public int size() {
-		return 1;	// TODO implement size so that it cumulatively adds up the current GameTree and the nodes of all its children
+		int total = 1;	// start with the current node
+		for (GameTree child : children) {
+			total += child.size();	// add the size of each child subtree
+		}
+		return total;
 	}
 	
-	// TODO identify and implement other needed GameTree methods
+	// identify and implement other needed GameTree methods
 	
 	/**
 	 * string representation of the board (for this position)
 	 */
 	public String toString() {
-		return "FIXME";		// TODO implement toString so that it returns the current's board representation
+		return board.toString();		// implement toString so that it returns the current's board representation
 	}
 	
 	/**
